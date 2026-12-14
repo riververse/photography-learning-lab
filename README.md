@@ -1,8 +1,22 @@
 # 光影实验室 · RIVER
 
-[在线打开光影实验室](https://riververse.github.io/photography-learning-lab/)　·　[江河奔涌首页](https://riververse.github.io/signal-learning-lab/start/)
+[光影实验室](https://riververse.github.io/photography-learning-lab/) · [38 节实拍练习](https://riververse.github.io/photography-learning-lab/#practice) · [江河奔涌首页](https://riververse.github.io/signal-learning-lab/start/)
 
-这是一个能对照真实摄影作品调参的中文摄影练习站。首页可左右拖动、按方向键或用箭头翻片，点击「进入取景器」后调参数，向下阅读案例、检查自己的判断并记下试拍结果。六课可单独收藏。
+可以先选一个想解决的拍摄问题，用手机拍两张对照，再回到取景器验证。也可以从 5 幅实拍作品开始，在 6 个实验里调参数、读案例、做判断并记下试拍结果。
+
+## 38 节实拍练习
+
+每节给出一个日常场景，讲清问题、原因、调整方式、对拍步骤和验收标准。按 `#practice/练习ID` 可分享单独一节。实拍任务和取景器实验分别计数。
+
+| 组别 | 节数 | 先试一节 |
+| --- | ---: | --- |
+| A · 参数与曝光 | 9 | [曝光三角](https://riververse.github.io/photography-learning-lab/#practice/triangle) |
+| B · 镜头与光学 | 8 | [透视关系](https://riververse.github.io/photography-learning-lab/#practice/perspective) |
+| C · 摄影构图 | 8 | [前景与背景](https://riververse.github.io/photography-learning-lab/#practice/layers) |
+| D · 光线与色彩 | 7 | [蓝调时刻](https://riververse.github.io/photography-learning-lab/#practice/blue) |
+| E · 实战拍摄 | 6 | [微距摄影](https://riververse.github.io/photography-learning-lab/#practice/macro) |
+
+## 6 个取景器实验
 
 | 章节 | 交互 | 实拍目标 |
 | --- | --- | --- |
@@ -13,16 +27,38 @@
 | [对焦与景深](https://riververse.github.io/photography-learning-lab/#focus) | 估算可接受的清晰范围 | 拍刻度尺，比较前后边界 |
 | [白平衡与后期](https://riververse.github.io/photography-learning-lab/#color) | 横拖前后对照分界线 | 比较中性还原与暖色氛围 |
 
-## 本地预览与验证
+## 本地预览与检查
 
-在仓库父目录运行 `python -m http.server 8000 --bind 127.0.0.1`，再打开 http://127.0.0.1:8000/photography-learning-lab/ 。同级放置 signal-learning-lab 后可一并使用总首页的学习反馈。单独预览亦可完成全部照片实验与试拍笔记，缺少共用脚本时没有跨站自评。直接打开本地文件可能因浏览器画布安全限制无法取样。
+本仓库可以单独运行。使用 Python 3 提供本地 HTTP 服务，Node.js 22 用于检查，无需安装前端依赖。在仓库根目录运行以下命令。
 
-仓库根目录运行 `node test.cjs` 检查六篇目录、图片、曝光和光学计算。无需第三方前端依赖。站点从 GitHub Actions 发布，首次部署需将 Pages 来源设为 GitHub Actions。
+```sh
+node test.cjs
+python3 -m http.server 8080 --bind 127.0.0.1
+```
+
+Windows 已安装 Python 启动器时，将 `python3` 换成 `py -3`。两种预览方式任选其一，切换前用 Ctrl+C 停止当前服务。
+
+| 启动服务的位置 | 首页 | 可直接刷新验证的内容 |
+| --- | --- | --- |
+| 仓库根目录 | [独立首页](http://127.0.0.1:8080/) | [三分法](http://127.0.0.1:8080/#practice/thirds) |
+| 仓库的上一级，文件夹名为 `photography-learning-lab` | [模拟 Pages 路径](http://127.0.0.1:8080/photography-learning-lab/) | [三分法](http://127.0.0.1:8080/photography-learning-lab/#practice/thirds) |
+
+请用 HTTP 打开页面。直接打开本地文件时浏览器可能拒绝画布取样。自动检查覆盖作品、实验和光学模型。预览时再从三分法进入构图实验，移动画框，核对网格和练习返回路径。
+
+导航和学习记录脚本及样式都在本仓的 [assets/river/](assets/river/)。不需要另起总首页。学习记录只写入当前浏览器的本地存储，域名、协议或端口变化后使用各自的记录。清除站点数据会删除这些记录。
+
+## 独立部署到 GitHub Pages
+
+1. 在本仓库的 **Settings → Pages → Build and deployment** 中把 **Source** 设为 **GitHub Actions**。详见 [GitHub 自定义发布工作流](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)。
+2. 推送 `main` 或手动运行 [pages.yml](.github/workflows/pages.yml) 后，先生成练习索引，再运行测试并检查脚本和更新清单。检查通过才会部署 `_site/`，其中包含首页、错误页、站点脚本与样式、图标、`updates.json`、`field-index.json`、`assets/` 和 [作品档案](SOURCES.md)。各仓库独立触发。
+3. 从工作流的部署结果打开 [项目站预期地址](https://riververse.github.io/photography-learning-lab/)，核对上表的直达页面。在站点地址末尾加 `missing/example.html`，检查 [404 页面](404.html) 能回到本站。Python 自带静态服务器不会自动套用自定义错误页，本地可直接打开 `404.html`。详见 [GitHub 的 404 配置](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-custom-404-page-for-your-github-pages-site)。
 
 ## 维护方式
 
-- `lessons.js` 维护照片信息、课程、题目和实践任务。同步更新 `updates.json` 中的 ID、稳定地址、搜索词和日期。
+- `lessons.js` 维护实拍作品和实验课程，初始化 `window.RiverField`。`field-basics.js` 追加 A、B 组，`field-scenes.js` 追加 C、D、E 组。`field.js` 渲染实拍练习。更改顺序时保留稳定 ID，并检查每节的 `lab` 指向有效实验。
+- `updates.json` 记录实验入口、标题、关键词和日期。修改外拍练习后，在仓库根目录运行 `node build-index.cjs` 更新 [field-index.json](field-index.json)，再运行 `node test.cjs`。总首页用这份独立索引搜索 38 节外拍练习。发布时会重新生成索引，无需把生成脚本部署到网页目录。
 - `studio.js` 负责路由、转场与答题。选片索引保存在当前标签页，试拍笔记只写入当前浏览器的 `river.photo.note.章节ID`。清空站点数据会删除笔记。
 - `optics.js` 负责实验控件和数值模型。曝光以 sRGB 成片反推近似线性强度，无法恢复丢失的 RAW 信息。景深仅按假设参数计算，不伪造照片对焦距离。各实验下方提供独立限制说明。
+- `demo.js` 绘制独立的实验对照图。几何演示与实拍作品分开展示。`field.css` 与 `demo.css` 分别控制外拍练习和实验对照区。
 - `studio.css` 提供暗色取景区、纸面阅读区、移动布局和减少动效适配。课程目录与翻页均有原生链接，不依赖手势。
 - [照片来源、公开使用依据和技术参考](SOURCES.md)

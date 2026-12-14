@@ -1,0 +1,45 @@
+/* 外拍笔记换到暖纸上。窄屏将同组题目收在原生选择器内，打开后先读到题目。 */
+.field-jump{color:var(--gold);font-size:14px}
+/* 画廊仍是暗色模式，外拍练习是浅纸色，在此单独校正反馈栏。 */
+:root[data-theme=dark] body #practice .rv-study{--rv-mark:#87401a;--rv-bg:#f1e6d3;--rv-txt:#352e22;--rv-edge:#b6ac9a}
+:root[data-theme=dark] body #practice .rv-study .rv-line button:is([aria-pressed=true],[aria-expanded=true],.rv-pending),
+:root[data-theme=dark] body #practice .rv-study .rv-edit button:first-child{color:white}
+.field{color-scheme:light;background:var(--paper);color:var(--ink);padding:clamp(32px,5vw,74px) 0;outline:none;scroll-margin-top:8px}
+.field-head,.field-groups,.field-list a,.field-select{display:flex;align-items:center}
+.field-head{justify-content:space-between;margin-bottom:22px}
+.field-head h2{font:700 clamp(27px,3vw,42px)/1.3 var(--song)}
+.field-head span,.field-kicker{font-size:14px;color:#8a461f}
+.field-groups{gap:clamp(16px,4vw,64px);border-bottom:1px solid var(--line)}
+.field-groups a{padding:10px 0 14px;position:relative}
+.field-groups small,.field-list small{margin-right:12px;color:#806e5b;font:14px var(--mono)}
+.field-groups a[aria-current]{font-weight:bold;color:#944011;box-shadow:inset 0 -3px currentColor}
+.field-desk{margin-top:clamp(24px,4vw,54px);display:grid;grid-template-columns:minmax(225px,24%) minmax(0,46em);gap:clamp(30px,7vw,110px)}
+.field-list a{padding:13px 0;border-bottom:1px solid var(--line)}
+.field-list a.learned:after{content:"✓";margin-left:auto;color:#44754a}
+.field-list [aria-current],.field-desk a:hover,.field-groups a:hover,.field-next b,.field-back b{color:#944011;font-weight:650}
+.field-select{display:none}
+.field-lesson{min-width:0}
+.field-lesson p{line-height:1.95;font-size:clamp(16px,1.25vw,19px)}
+.field-scene{margin:14px 0 6px}
+.field-lesson h3{font:700 clamp(23px,2.25vw,35px)/1.5 var(--song);margin:0 0 25px;text-wrap:pretty}
+.field-lesson h4{font-size:16px;margin:21px 0 4px;color:#87401a}
+.field-lab{display:inline-block;padding:8px 0;margin-top:5px;border-bottom:1px solid}
+.field-next,.field-back{display:grid;gap:5px;border-top:1px solid var(--line);margin-top:32px;padding-top:20px}
+.field-back span,.field-next span,.next-class p{color:#5d574e;font-size:15px;line-height:1.75}
+@media(max-width:850px){
+  .field-groups{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+  .field-groups small{display:none}.field-groups a{font-size:14px;line-height:1.4;align-content:center;text-align:center;height:100%;text-wrap:balance}
+  .field-list{display:none}.field-desk{display:block}
+  .field-select{display:flex;gap:10px;font-size:14px}
+  .field-select select{flex:1;min-width:0;background:transparent;border:1px solid #ada38f;padding:10px 8px;color:inherit;font:inherit;border-radius:3px}
+  .field-kicker{margin-top:24px}.field-jump{font-size:13px}
+}
+@media(max-width:545px){
+  #courses .title-line span{display:none}#courses .title-line{justify-content:space-between}
+  .field-groups{grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+  .field-groups a{min-height:44px;padding:8px 0}
+}
+@media(prefers-reduced-motion:no-preference){
+  .field-list a{transition:padding-left .3s var(--ease),color .2s}
+  .field-list a[aria-current]{padding-left:6px}
+}

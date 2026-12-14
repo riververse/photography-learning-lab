@@ -142,3 +142,5 @@ const chapters=[
  task:'日落前固定构图，分别使用自动白平衡、日光和阴天预设。保留原图，输出一版中性和一版偏暖的照片，写下两版各适合什么用途。'
 }
 ];
+// 两份练习课表按脚本加载顺序追加，原六堂取景器的 ID 保持不变。
+if(typeof window!=='undefined')window.RiverField=[];

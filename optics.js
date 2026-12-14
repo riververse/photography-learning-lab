@@ -87,7 +87,19 @@ function mountLab(model){
     }
     update(key,start);
   }
-  $('reset').onclick=()=>{for(const [key,,,start] of options)update(key,start)};
+  // 示意图只读取当前教学参数。快捷操作也走同一条更新路径，原图、直方图、读数和滑杆保持同步。
+  const demo=window.mountPhotoDemo?.(field,box.closest('.console'),PhotoMath,preset=>{
+    for(const [key,value] of Object.entries(preset)){
+      const control=inputs[key];
+      if(!control)continue;
+      const step=control.arr?control.arr.indexOf(value):value;
+      if(step>=0&&step<=control.max)update(key,step);
+    }
+  });
+  $('reset').onclick=()=>{
+    for(const [key,,,start] of options)update(key,start);
+    demo?.reset();
+  };
   if(field==='light'){
     screen.style.cursor='crosshair';
     screen.onclick=e=>{
@@ -165,7 +177,9 @@ function mountLab(model){
     return clamp(Math.log2(.18/Math.max(total/count,.0001)),-4,4);
   }
   function paint(){
-    if(!src||!screen.isConnected)return;
+    if(!screen.isConnected)return;
+    demo?.draw(state);
+    if(!src)return;
     box.style.backgroundImage='none';
     const {ap,sh,iso,fl,sensor,v,z,aspect,meter:mode,bias,x,y,dist,t,cut}=state;
     const w=screen.width,h=screen.height;

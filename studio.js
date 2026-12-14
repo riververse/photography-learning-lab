@@ -112,10 +112,10 @@
       </div>
     </section>
     <section class="wrap course-index" id="courses" tabindex="-1">
-      <div class="title-line"><h2>摄影练习簿</h2><span>六堂实拍课</span></div>
+      <div class="title-line"><h2>摄影练习簿</h2><span>六堂实拍课</span><a class="field-jump" href="#practice">外拍练习 ↓</a></div>
       <div id="film">${catalog()}</div>
       <div class="pick-note">${icons.aperture}<div><strong>第一次拿起相机？</strong><span>从曝光开始，再试构图。每课都有一张实拍样片、一台可调的取景器和一道外拍任务。</span></div></div>
-    </section>`;
+    </section><section class="field" id="practice" tabindex="-1" aria-label="外拍练习"></section>`;
     $('film').querySelectorAll('.thumb').forEach(thumb=>thumb.insertAdjacentHTML('afterend','<i class="slide-rail" aria-hidden="true"></i>'));
     const shift=dir=>project((current+dir+chapters.length)%chapters.length,dir);
     $('prev').onclick=()=>shift(-1);$('next').onclick=()=>shift(1);
@@ -132,6 +132,7 @@
       if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.25)shift(dx>0?-1:1);
     };
     project(current);
+    RiverPractice.show();
   }
   /** 在原控件外补充刻度、叶片及分段滑块。只读取原控件状态，画布计算和事件入口仍由取景器持有。 */
   function fitControls(){
@@ -208,7 +209,8 @@
           <label for="note">我的试拍记录</label><textarea rows="3" maxlength="2400" id="note" placeholder="拍摄条件、两张照片的差别、下次想改的地方…"></textarea><small id="saved" role="status">保存在当前浏览器，刷新后仍可查看。</small>
         </section>
         <div data-river-lesson="${c.headline}"></div>
-        <a class="next-class" href="#${next.id}"><span>下一课　·　${next.label}</span><strong>${next.headline} ${icons.arrow}</strong></a>
+        ${RiverPractice.related(c.id)}
+        <a class="next-class" href="#${next.id}"><span>下一课　·　${next.label}</span><strong>${next.headline} ${icons.arrow}</strong><p>${next.intro}</p></a>
       </div>
     </article>`;
     $('credit').onclick=()=>archive.showModal();
@@ -237,6 +239,13 @@
     const page=i<0?'gallery':route;
     const render=()=>{
       if(page!==shown){releaseControls?.();releaseControls=null;i<0?gallery():lesson(i);shown=page}
+      if(/^practice(?:\/|$)/.test(route)){
+        RiverPractice.show(route.split('/')[1]);
+        const section=$('practice');
+        if(event)section.focus({preventScroll:true});
+        section.scrollIntoView({block:'start'});
+        return;
+      }
       if(event)main.focus({preventScroll:true});
       if(route==='courses')$('courses').scrollIntoView({block:'start'});
       else window.scrollTo(0,0);

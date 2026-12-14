@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#161816">
+  <title>404 · 光影实验室</title>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;background:#161816;color:#f9f5e9;font:17px/1.8 system-ui,sans-serif}
+    main{display:grid;align-content:center;justify-items:start;margin:auto;width:min(88%,39rem);padding:3rem 0;min-height:100vh;min-height:100svh}
+    small{font-weight:600;letter-spacing:.06em}
+    b{color:#edbc78;font:700 clamp(5rem,18vw,9rem)/1 Georgia,serif;letter-spacing:-.04em;margin:2rem 0 1rem}
+    h1{font:700 clamp(1.6rem,5vw,2.45rem)/1.4 "Songti SC","SimSun",serif;margin:0;text-wrap:balance}
+    p{margin:.75rem 0 1.4rem}
+    nav{display:flex;gap:.8rem 1.5rem;align-items:center;flex-wrap:wrap}
+    a{color:#edbc78;font-weight:600;text-underline-offset:.25em;padding:.5rem 0}
+    a:first-child{color:#161816;background:#edbc78;text-decoration:none;padding:.5rem 1.15rem;border-radius:.35rem}
+    a:focus-visible{outline:3px solid #f9f5e9;outline-offset:4px}
+  </style>
+</head>
+<body>
+  <main>
+    <small>RIVER　/　光影实验室</small>
+    <b>404</b>
+    <h1>这里没有找到照片或课程</h1>
+    <p>重新挑一张照片做实验，或去实拍目录选一个练习。</p>
+    <nav aria-label="可用入口">
+      <a href="/photography-learning-lab/">回到取景器</a>
+      <a href="/photography-learning-lab/#practice">实拍目录 →</a>
+    </nav>
+  </main>
+  <script>
+    // 错误地址可能在多层目录中。项目站回到仓库前缀，独立域名或本地根目录回到根路径。
+    if (!location.pathname.startsWith('/photography-learning-lab/')) {
+      for (const link of document.querySelectorAll('nav a')) link.href = '/' + link.hash;
+    }
+  </script>
+</body>
+</html>

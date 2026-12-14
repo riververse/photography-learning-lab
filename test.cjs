@@ -6,7 +6,17 @@ const vm=require('node:vm');
 const model=require('./optics.js');
 const load=file=>fs.readFileSync(path.join(__dirname,file),'utf8');
 const {chapters,prints}=vm.runInNewContext(load('lessons.js')+';({chapters,prints});');
+const {RiverField:exercises}=vm.runInNewContext(['lessons.js','field-basics.js','field-scenes.js'].map(load).join('\n')+'; window',{window:{}});
+assert.deepEqual([...('ABCDE')].map(group=>exercises.filter(e=>e.group===group).length),[9,8,8,7,6]);
+assert.equal(new Set(exercises.map(e=>e.id)).size,38);
+for(const item of exercises){
+  assert.match(item.id,/^[\w-]+$/);
+  for(const field of ['title','scene','problem','why','change','exercise','check'])assert(item[field].trim().length>=2,item.id+' 缺少 '+field);
+  assert(chapters.some(ch=>ch.id===item.lab),item.id+' 缺少对应取景器');
+}
+console.log('通过 38 道外拍练习的场景、判断标准和实验关联检查。');
 const updates=JSON.parse(load('updates.json'));
+assert.equal(load('field-index.json').replace(/\r\n/g,'\n'),require('./build-index.cjs'),'请先运行 node build-index.cjs 更新外拍练习搜索目录');
 assert.equal(updates.length,6);
 assert.equal(chapters.length,updates.length);
 assert.equal(new Set(chapters.map(x=>x.id)).size,chapters.length);

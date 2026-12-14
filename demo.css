@@ -1,0 +1,37 @@
+/* 独立对照区保持在模拟取景器之后，移动端不会被黏性照片遮住。
+ * 画布的时间、距离和色彩单位来自图注，始终放在图外。 */
+.proof-panel{margin-top:30px;padding-block:26px 19px;border-block:1px solid #fff3;display:grid;grid-template-columns:minmax(0,1fr) minmax(310px,33%);gap:18px clamp(24px,3vw,50px);align-items:start}
+.proof-panel header{grid-column:1/-1;display:flex;align-items:center;gap:15px}
+.proof-panel header span{font-size:13px;color:var(--gold);letter-spacing:.08em;border-right:1px solid #fff4;padding-right:15px;flex:none}
+.proof-panel h2{font:700 clamp(21px,2.1vw,32px)/1.4 var(--song)}
+.proof-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.proof-pair canvas{width:100%;height:auto;display:block;aspect-ratio:8/5;background:#1d2420}
+.proof-slide{cursor:ew-resize;touch-action:pan-y pinch-zoom}
+.proof-pair>div>div{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 8px;color:#dcd6c8;font-size:14px;margin-top:8px}
+.proof-pair b{font-weight:500}
+.proof-pair span,.proof-adjust output{font:600 15px/1.4 var(--mono);color:var(--gold)}
+.proof-adjust{font-size:14px;color:#dfddd6}
+.proof-choices{display:flex;gap:4px;flex-wrap:wrap;margin:13px 0 10px}
+.proof-choices button{color:#ebe3d5;flex:1;min-height:44px;border:1px solid #ffffff38;border-radius:3px;padding:5px;white-space:nowrap}
+.proof-choices button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#241709;font-weight:600}
+.proof-adjust label{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:16px}
+.proof-adjust input{margin:0;display:block;width:100%;height:38px;accent-color:var(--gold);cursor:pointer}
+.proof-comment{padding-left:12px;border-left:2px solid var(--gold);margin:7px 0 3px}
+.proof-adjust details{color:var(--sub);margin-top:6px;font-size:13px}
+.proof-adjust details summary{cursor:pointer;width:max-content;padding:7px 0}
+@media(hover:hover){.proof-choices button:hover{border-color:var(--gold)}}
+@media(prefers-reduced-motion:no-preference){
+  .proof-choices button{transition:transform .25s var(--ease),border-color .16s,background-color .16s,color .16s}
+  .proof-choices button:active{transform:translateY(1px) scale(.97)}
+}
+@media(max-width:1080px){.proof-panel{grid-template-columns:minmax(0,1fr) minmax(278px,34%);column-gap:28px}}
+@media(max-width:840px){.proof-panel{grid-template-columns:minmax(0,1fr);gap:14px;margin-top:22px;padding-block:20px 14px}}
+@media(max-width:600px){
+  .proof-panel header{display:block}
+  .proof-panel header span{border:none;font-size:12px;display:block;margin-bottom:4px}
+  .proof-pair{gap:8px}
+  .proof-pair>div>div{display:block;font-size:13px}
+  .proof-pair span{display:block;font-size:14px}
+  .proof-choices button{font-size:13px}
+}
+@media print{.proof-choices,.proof-adjust input{display:none}.proof-panel *{color:black!important}}
