@@ -12,11 +12,11 @@ window.RiverPractice=(()=>{
     const badge=document.getElementById('field-count'),store=window.RiverStudy;
     if(!badge||!store)return;
     const done=entries.filter(item=>store.get(store.canonical(hash(item)))?.state==='done');
-    badge.textContent='已学会 '+done.length+' / '+entries.length;
+    badge.textContent='已看懂 '+done.length+' / '+entries.length;
     document.querySelectorAll('[data-field-id]').forEach(a=>{
       const complete=done.some(item=>item.id===a.dataset.fieldId);
       a.classList.toggle('learned',complete);
-      if(complete)a.setAttribute('aria-label',a.textContent+'，已学会');
+      if(complete)a.setAttribute('aria-label',a.textContent+'，已看懂');
       else a.removeAttribute('aria-label');
     });
   }

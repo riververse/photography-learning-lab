@@ -17,11 +17,12 @@ for(const item of exercises){
 console.log('通过 38 道外拍练习的场景、判断标准和实验关联检查。');
 const updates=JSON.parse(load('updates.json'));
 assert.equal(load('field-index.json').replace(/\r\n/g,'\n'),require('./build-index.cjs'),'请先运行 node build-index.cjs 更新外拍练习搜索目录');
-assert.equal(updates.length,6);
-assert.equal(chapters.length,updates.length);
+assert.equal(chapters.length,6);
+assert.equal(updates.length,chapters.length+1);
+assert.equal(updates[0].href,'#compose');
 assert.equal(new Set(chapters.map(x=>x.id)).size,chapters.length);
 for(const [i,item] of chapters.entries()){
-  const record=updates[i];
+  const record=updates.find(row=>row.id===item.id);
   assert.equal(item.id,record.id);assert.equal('#'+item.id,record.href);assert.equal(item.headline,record.title);
   assert(item.read.length>=4&&item.quiz[1][item.quiz[2]]&&item.task&&item.limits&&item.tip);
   assert(prints[item.photo]?.author&&prints[item.photo].url.startsWith('https://commons.wikimedia.org/'));
@@ -46,3 +47,29 @@ for(const f of [35,50,135,200,300,400])for(const n of [2.8,4,8,13,22])for(const 
 assert.equal(model.depth(35,22,10)[1],Infinity);
 for(let i=0;i<256;i++)assert.equal(model.encode(model.decode[i]),i);
 console.log('通过六课目录、五件作品、曝光、视角、景深与颜色编码检查。');
+
+// 核验原片坐标、参考取景和越界反馈。相同坐标在各终端都应指向同一处细节。
+const {studies,crop,locate,comment}=vm.runInNewContext(load('compose.js')+';RiverCompose');
+assert.deepEqual(Object.keys(studies).sort(),Object.keys(prints).sort());
+for(const [id,s] of Object.entries(studies)){
+  assert(exercises.some(entry=>entry.id===s.practice));
+  const bytes=fs.readFileSync(path.join(__dirname,'assets',id+'.webp'));
+  // 五个现有 WebP 都是有损 VP8 编码，宽高字段位于 26、28 字节。
+  assert.equal(bytes.toString('ascii',12,16),'VP8 ');
+  assert.equal(s.ratio,bytes.readUInt16LE(26)+' / '+bytes.readUInt16LE(28));
+  assert.equal(s.choices.length,2);
+  for(const key of ['focus','line','light','task'])assert(s[key].length>16);
+  for(const [,z,x,y,desc] of s.choices){
+    const box=crop(z,x,y);
+    assert(locate(box,s.point).every(v=>v>=0&&v<=100),id+' 参考取景丢失主体');
+    assert(desc.length>20);
+  }
+}
+for(const z of [.6,1,1.12,2,2.6,4])for(const x of [-1,0,.5,1,2]){
+  const b=crop(z,x,1-x);
+  assert(b.z>=1&&b.z<=2.6);
+  for(const v of [b.x,b.y])assert(v>=.5/b.z&&v<=1-.5/b.z);
+}
+assert.match(comment(crop(2.6,.5,1),studies.teton),/离开画面/);
+assert.match(comment(crop(),studies.teton),/偏上/);
+console.log('通过五幅作品的坐标、十组取景、图层文案和外拍跳转检查。');

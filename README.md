@@ -4,6 +4,14 @@
 
 可以先选一个想解决的拍摄问题，用手机拍两张对照，再回到取景器验证。也可以从 5 幅实拍作品开始，在 6 个实验里调参数、读案例、做判断并记下试拍结果。
 
+## 作品拆解与取景练习
+
+在封面点「拆解这张照片」，也可以打开[作品拆解](https://riververse.github.io/photography-learning-lab/#compose)。先看几秒，再依次打开视觉中心、观看动线和光线方向。重复点击会隐藏标记。用滑块放大、拖动照片平移，也可以让照片获得焦点后用方向键移动，按住 Shift 加大步幅。点「原片」回到完整画面。
+
+从[晨光中的群峰](https://riververse.github.io/photography-learning-lab/#compose/teton)练视觉重心，到[湖面倒影](https://riververse.github.io/photography-learning-lab/#compose/lake)练对称，再试[云与雪峰](https://riververse.github.io/photography-learning-lab/#compose/range)的留白、[暮色山谷](https://riververse.github.io/photography-learning-lab/#compose/sunset)的前景与[花中的蜂](https://riververse.github.io/photography-learning-lab/#compose/bee)的细节。点「对照两种取景」，比较自己的裁法和两个参考版本，检查主体、边缘与环境的取舍。
+
+画面与标记使用同一组原片坐标。光线方向是根据亮面和阴影给出的读片提示，未测量现场灯位。对比练习全部来自同一张原片，没有改变曝光或机位。裁剪草稿仅在当前页面的内存中保留，刷新后重置。每张作品的学习反馈单独保存。
+
 ## 38 节实拍练习
 
 每节给出一个日常场景，讲清问题、原因、调整方式、对拍步骤和验收标准。按 `#practice/练习ID` 可分享单独一节。实拍任务和取景器实验分别计数。
@@ -60,5 +68,6 @@ Windows 已安装 Python 启动器时，将 `python3` 换成 `py -3`。两种预
 - `studio.js` 负责路由、转场与答题。选片索引保存在当前标签页，试拍笔记只写入当前浏览器的 `river.photo.note.章节ID`。清空站点数据会删除笔记。
 - `optics.js` 负责实验控件和数值模型。曝光以 sRGB 成片反推近似线性强度，无法恢复丢失的 RAW 信息。景深仅按假设参数计算，不伪造照片对焦距离。各实验下方提供独立限制说明。
 - `demo.js` 绘制独立的实验对照图。几何演示与实拍作品分开展示。`field.css` 与 `demo.css` 分别控制外拍练习和实验对照区。
+- `compose.js` 维护五幅作品的分析、取景坐标、参考裁法与交互。`compose.css` 控制暗色读片台和手机适配。新增作品时同时检查 `test.cjs` 中的原片比例与取景边界。
 - `studio.css` 提供暗色取景区、纸面阅读区、移动布局和减少动效适配。课程目录与翻页均有原生链接，不依赖手势。
 - [照片来源、公开使用依据和技术参考](SOURCES.md)

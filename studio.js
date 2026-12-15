@@ -86,7 +86,8 @@
     }
     $('cover-copy').innerHTML=`<p class="eyebrow"><i></i> 第 ${num(i)} 课　/　${ch.label}</p>
      <h2 class="headline">${ch.headline.replace('，','，<br>')}</h2><p class="summary">${ch.intro}</p>
-     <a class="start" href="#${ch.id}">进入取景器 ${icons.arrow}</a>`;
+     <div class="cover-actions"><a class="start" href="#${ch.id}">进入取景器 ${icons.arrow}</a>
+       <a class="compose-jump" href="#compose/${ch.photo}">拆解这张照片 ↗</a></div>`;
     $('stamp').innerHTML=`<b>${p.name}</b><span>${sourceLine(p)}</span>`;
     $('slide-index').innerHTML=`<strong>${num(i)}</strong> / ${num(chapters.length-1)}`;
     contactSheet(i,direction);
@@ -198,6 +199,7 @@
           <div class="try"><b>试试看</b><p>${c.tip}</p></div>
         </div>
         <details class="limits"><summary>模拟方法与局限</summary><p>${c.limits}</p></details>
+        <a class="compose-jump" href="#compose/${c.photo}">拆解同一幅作品，比较两种取景 ↗</a>
       </div>
     </section>
     <article class="wrap reader">
@@ -236,9 +238,16 @@
     const route=location.hash.slice(1);
     if(route==='content')return;
     const i=chapters.findIndex(c=>c.id===route);
-    const page=i<0?'gallery':route;
+    const composing=/^compose(?:\/|$)/.test(route);
+    const page=composing?route:i<0?'gallery':route;
     const render=()=>{
-      if(page!==shown){releaseControls?.();releaseControls=null;i<0?gallery():lesson(i);shown=page}
+      if(page!==shown){
+        releaseControls?.();releaseControls=null;
+        if(composing)RiverCompose.mount(main,route.split('/')[1]);
+        else if(i<0)gallery();
+        else lesson(i);
+        shown=page;
+      }
       if(/^practice(?:\/|$)/.test(route)){
         RiverPractice.show(route.split('/')[1]);
         const section=$('practice');
