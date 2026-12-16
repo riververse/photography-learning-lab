@@ -183,6 +183,7 @@
       <div class="wrap">
         <div class="backrail"><a href="#courses">← 全部课程</a><span>第 ${num(i)} 课　/　${c.label}</span><a href="#${next.id}">下一课 →</a></div>
         <h1>${c.headline}</h1>
+        <p class="lab-question">${c.before}</p>
         <div class="console">
           <figure>
             <div id="scene" class="scene scene-${c.photo}"><canvas id="screen" role="img" aria-label="${p.alt}互动模拟"></canvas></div>

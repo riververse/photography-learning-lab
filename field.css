@@ -1,5 +1,10 @@
 /* 外拍笔记换到暖纸上。窄屏将同组题目收在原生选择器内，打开后先读到题目。 */
 .field-jump{color:var(--gold);font-size:14px}
+.field-compare{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+.field-compare button{border:1px solid var(--line);border-radius:4px;padding:6px 12px;min-height:44px;font-size:15px}
+.field-compare button[aria-pressed=true]{color:var(--paper);background:#773b17;border-color:#773b17}
+.field-compare button:focus-visible{outline:2px solid #964617;outline-offset:2px}
+.field-compare p[role=status]{flex-basis:100%;font-size:16px;line-height:1.8;color:#773b17;font-variant-numeric:tabular-nums}
 /* 画廊仍是暗色模式，外拍练习是浅纸色，在此单独校正反馈栏。 */
 :root[data-theme=dark] body #practice .rv-study{--rv-mark:#87401a;--rv-bg:#f1e6d3;--rv-txt:#352e22;--rv-edge:#b6ac9a}
 :root[data-theme=dark] body #practice .rv-study .rv-line button:is([aria-pressed=true],[aria-expanded=true],.rv-pending),

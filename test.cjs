@@ -25,6 +25,7 @@ for(const [i,item] of chapters.entries()){
   const record=updates.find(row=>row.id===item.id);
   assert.equal(item.id,record.id);assert.equal('#'+item.id,record.href);assert.equal(item.headline,record.title);
   assert(item.read.length>=4&&item.quiz[1][item.quiz[2]]&&item.task&&item.limits&&item.tip);
+  assert(item.before?.length>24, item.id+' 缺少动手前的场景和概念解释');
   assert(prints[item.photo]?.author&&prints[item.photo].url.startsWith('https://commons.wikimedia.org/'));
 }
 for(const name of Object.keys(prints)){

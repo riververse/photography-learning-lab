@@ -93,6 +93,7 @@ dialog a{text-decoration:underline;text-underline-offset:5px}
 .backrail{padding:19px 0;color:var(--sub);font-size:14px}
 .backrail span{color:var(--gold);letter-spacing:.05em}
 .lab h1{font:700 clamp(27px,3vw,49px)/1.35 var(--song);margin:12px 0 29px;text-wrap:balance}
+.lab-question{max-width:51em;margin:-9px 0 23px;line-height:1.8;font-size:clamp(15px,1.16vw,18px);color:var(--paper);text-wrap:pretty}
 .console{display:grid;grid-template-columns:minmax(0,1fr) minmax(310px,33%);align-items:start;gap:18px clamp(24px,3vw,50px)}
 .scene{display:grid;place-items:center;width:100%;background:#090a09;min-height:1px;position:relative;aspect-ratio:1.5;overflow:hidden}
 .scene-lake{aspect-ratio:1280/592}
@@ -225,6 +226,7 @@ figcaption button{font:13px/1.6 system-ui,sans-serif;min-height:32px}
   .pick-note strong{display:block;margin-bottom:4px}
   .backrail{padding:14px 0;font-size:13px}
   .lab h1{margin:4px 0 18px}
+  .lab-question{margin:-4px 0 16px}
   .scene{max-height:none}
   #screen{max-height:none;width:100%}
   .try{gap:10px;font-size:14px}

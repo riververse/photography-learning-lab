@@ -188,7 +188,14 @@ function mountLab(model){
     if(field==='exposure'){
       const k=gain(ap,sh,iso),ev=Math.log2(k);
       histogram(tone(k,k,k));big=(Math.abs(ev)<.04?'0.0':signed(ev))+' EV';
-      caption='相对起点的亮度系数 '+k.toFixed(2)+' 倍，进光量约为起点的 '+gain(ap,sh,100).toFixed(2)+' 倍。';
+      // 将滑杆值带入相对曝光公式。与光圈、快门分开比较，避免误读为抬高 ISO 能增加入射光。
+      const light=gain(ap,sh,100);
+      const result=Math.abs(ev)<.04?'亮度接近起点':ev>0?'画面变亮':'画面变暗';
+      caption=result+'。进光量为起点的 '+light.toFixed(2)+' 倍，模拟亮度为 '+k.toFixed(2)+' 倍。'+
+        (iso!==100?'提高感光度能让画面更亮，但进光量没因此增加。':
+         ap===5.6&&sh===250?'开口面积约减半。再试 1/125 秒，让进光时间加倍。':
+         ap===5.6&&sh===125?'面积约一半，时间变两倍。雪峰的亮度回来了，但移动的物体更容易拍糊。':
+         'EV 表示相差几档。亮一档约为两倍，暗一档约为一半。');
     }else if(field==='light'){
       const point=mode==='点测光';
       for(const key of ['x','y'])inputs[key].row.hidden=!point;
