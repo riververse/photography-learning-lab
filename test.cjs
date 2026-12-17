@@ -15,6 +15,26 @@ for(const item of exercises){
   assert(chapters.some(ch=>ch.id===item.lab),item.id+' 缺少对应取景器');
 }
 console.log('通过 38 道外拍练习的场景、判断标准和实验关联检查。');
+// 与浏览器共用画面定义，确保新增题目拥有完整状态和对应说明。
+const modules=['field-layout.js','field-light.js','field-shoot.js','field-view.js'];
+const views=vm.runInNewContext(modules.map(load).join('\n')+';window.RiverFieldView',{window:{},PhotoMath:model});
+const calculators={aperture:2,motion:3,noise:3,triangle:3,angle:2,focal:2};
+for(const {id} of exercises){
+  const spec=views.scene(id);
+  assert(spec,id+' 缺少画面');
+  const count=calculators[id]||spec.labels.length;
+  assert(count>=2,id+' 缺少对照');
+  if(!calculators[id])assert.equal(spec.notes.length,count,id+' 缺少观察提示');
+  if(spec.file){
+    assert(prints[spec.file]?.url,id+' 缺少实拍出处');
+    assert.equal((spec.ev||spec.warm||spec.zoom||spec.pos).length,count,id+' 缺少取景参数');
+  }else{
+    const drawings=Array.from({length:count},(_,i)=>spec.draw(i));
+    assert.equal(new Set(drawings).size,count,id+' 画面没有变化');
+    for(const svg of drawings)assert.doesNotMatch(svg,/undefined|NaN|Infinity/,id+' 图形参数异常');
+  }
+}
+console.log('通过外拍图解、样片来源、对照状态和观察提示检查。');
 const updates=JSON.parse(load('updates.json'));
 assert.equal(load('field-index.json').replace(/\r\n/g,'\n'),require('./build-index.cjs'),'请先运行 node build-index.cjs 更新外拍练习搜索目录');
 assert.equal(chapters.length,6);

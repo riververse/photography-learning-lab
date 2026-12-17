@@ -1,5 +1,19 @@
 /* 外拍笔记换到暖纸上。窄屏将同组题目收在原生选择器内，打开后先读到题目。 */
 .field-jump{color:var(--gold);font-size:14px}
+.fv-frame{position:relative;margin:0}
+.fv-stage{position:relative;aspect-ratio:2;overflow:hidden;border-radius:6px;background:#20333b;color:#fff}
+.fv-stage canvas,.fv-stage svg{display:block;position:absolute;inset:0;width:100%;height:100%}
+.fv-stage .fv-out{pointer-events:none}
+.fv-frame figcaption,.fv-credit{color:#685b4a;font-size:13px;line-height:1.6}
+.fv-frame figcaption{margin-top:6px}
+.fv-credit{float:right;margin:6px 0 0 10px;text-decoration:underline;text-underline-offset:3px;text-wrap:balance}
+.fv-frame:after{display:block;content:"";clear:both}
+.fv-frame+.field-compare{margin-top:10px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+@media(max-width:620px){
+  .fv-credit{float:none;display:block;margin:6px 0 0}
+  .fv-frame figcaption{margin-top:0}
+  .fv-frame+.field-compare button{padding:5px 7px;font-size:14px}
+}
 .field-compare{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
 .field-compare button{border:1px solid var(--line);border-radius:4px;padding:6px 12px;min-height:44px;font-size:15px}
 .field-compare button[aria-pressed=true]{color:var(--paper);background:#773b17;border-color:#773b17}
@@ -45,6 +59,8 @@
   .field-groups a{min-height:44px;padding:8px 0}
 }
 @media(prefers-reduced-motion:no-preference){
+  .fv-dot{animation:fv-travel .85s linear}
   .field-list a{transition:padding-left .3s var(--ease),color .2s}
   .field-list a[aria-current]{padding-left:6px}
 }
+@keyframes fv-travel{from{transform:translateX(var(--start))}}

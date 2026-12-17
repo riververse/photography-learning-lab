@@ -29,7 +29,7 @@ window.RiverPractice=(()=>{
   }
   // 数值题的输入和输出放在原题旁边。共用取景器的公式，切换条件不切路由，
   // 不修改相机模拟器或读者的进度。每组第一项是本题基准，不能跨题比较倍数。
-  function compareHere(id,host){
+  function compareHere(id,host,view){
     const samples={
       aperture:[['f/4',4],['f/8',8]],
       motion:[['1/125 秒',125],['1/250 秒',250],['1/1000 秒',1000]],
@@ -37,7 +37,7 @@ window.RiverPractice=(()=>{
       triangle:[['起点',4,250,100],['延长时间',5.6,125,100],['提高 ISO',5.6,250,200]],
       angle:[['24 mm',24],['50 mm',50]],
       focal:[['35 mm',35],['70 mm',70]]
-    }[id];
+    }[id]||view?.labels?.map(label=>[label]);
     if(!samples)return;
     const group=document.createElement('div'),result=document.createElement('p');
     group.className='field-compare';
@@ -49,6 +49,7 @@ window.RiverPractice=(()=>{
       button.type='button';button.textContent=label;group.append(button);
       button.onclick=()=>{
         buttons.forEach((b,n)=>b.setAttribute('aria-pressed',String(n===i)));
+        view?.select(i);
         if(id==='aperture'){
           const [near,far]=PhotoMath.depth(50,x,3);
           result.textContent='模拟清晰范围 '+near.toFixed(3)+' 至 '+far.toFixed(3)+' 米。3.6 米处的后排'+(far>=3.6?'也落在范围内。':'还在范围外。');
@@ -57,12 +58,12 @@ window.RiverPractice=(()=>{
         }else if(id==='angle'){
           result.textContent='水平视角约 '+PhotoMath.angle(x,36).toFixed(1)+'°。拍进的宽度约 2 × 36 ÷ '+x+'＝'+(72/x).toFixed(2)+' 米，'+(72/x>=2.2?'放得下':'放不下')+'两边留好空隙的桌子。';
         }else if(id==='focal'){
-          result.textContent='相对 24 mm，保留宽度约为 '+(2400/x).toFixed(1)+'%。同一座山现在约占画面宽度的 '+(25*x/35)+'%。';
-        }else{
+          result.textContent='相对 24 mm，保留宽度约为 '+(2400/x).toFixed(1)+'%。假设某座山在 35 mm 时占画面宽度的 25%，现在就占 '+(25*x/35)+'%。';
+        }else if(id==='triangle'||id==='noise'){
           const light=PhotoMath.gain(x,sh,100),brightness=PhotoMath.gain(x,sh,iso);
           result.textContent='f/'+x+' · 1/'+sh+' 秒 · ISO '+iso+'。进光量为起点的 '+light.toFixed(2)+' 倍，模拟亮度为 '+brightness.toFixed(2)+' 倍。'+
             (id==='noise'?'原来平均收到 400 个光子的位置，现在平均收到 '+Math.round(400*light)+' 个。':'');
-        }
+        }else result.textContent=view.notes[i];
       };
       return button;
     });
@@ -105,7 +106,8 @@ window.RiverPractice=(()=>{
           <a class="field-next" ${href(next)}><b>接着试　·　${next.title} →</b><span>${next.scene}${next.problem}</span></a>
         </article>
       </div></div>`;
-    compareHere(item.id,root.querySelector('.field-lab'));
+    const first=root.querySelector('.field-lesson section');
+    compareHere(item.id,first,window.RiverFieldView?.mount(item,first));
     root.querySelector('select').onchange=e=>{location.hash='practice/'+e.target.value};
     if(changing&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
       root.querySelector('.field-lesson').animate?.([{opacity:.25,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:340,easing:'ease-out'});
